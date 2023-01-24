@@ -8,7 +8,7 @@ The key reasons for the redesign of OLS are:
  
 # How
 
-OLS 4 implements a number of [technical improvements](https://github.com/EBISPOT/ols4#readme). Here highlight only key changes from a user perspective.
+OLS 4 implements a number of [technical improvements](https://github.com/EBISPOT/ols4#readme). Here only key changes from a user perspective are highlighted.
 
 1. The root cause of the longer and longer data release related to using a reasoner and storing the complete ontology in memory. This resulted in OLS 3 requiring 150GB on the cluster to index. This huge memory requirement often meant that the OLS indexing job waited potentially for days before a node with that amount of memory is available. OLS4 **assumes that ontologies are pre-reasoned** and thus does not do any reasoning on the ontologies we are indexing which means there is no reason to load the complete ontology into memory. This allows OLS4 to make use of streaming and hence the** memory footprint of OLS4 is small**.   
 
