@@ -25,5 +25,4 @@ The benefits we expect OLS 4 (once stabilised) will have for our users are the f
 2. Because we can now index all ontologies in a few hours, we can consider more **interesting new use cases** that may affect indexing of all the ontologies. Once OLS 4 is stabilised we will have an OLS user day to discuss planned new use cases to be implemented.
  
 # When
-Here is our tentative roadmap. We will keep this updated as the rollout of OLS 4 progresses.
-[Roadmap](https://github.com/EBISPOT/ols4/wiki/Roadmap)
+Here is our [tentative roadmap](https://github.com/EBISPOT/ols4/wiki/Roadmap). We will keep this updated as the rollout of OLS 4 progresses.
