@@ -14,7 +14,7 @@ OLS 4 implements a number of [technical improvements](https://github.com/EBISPOT
 
 2. OLS 4 makes use of an external database and **no longer uses an embedded database**. This embedded database was the root cause of many of the data corruption issues we experienced. 
 
-3. We understand that many of our users rely on the OLS API for the implementation of their pipelines. For this reason we aimed at **full backward compatibility of the OLS 4 API with OLS 3** to limit effect migration from OLS 3 to OLS 4 will have on our users. 
+3. We understand that many of our users rely on the OLS API for the implementation of their pipelines. For this reason we aimed at **full backward compatibility of the OLS 4 API with OLS 3** to limit the effect migrating from OLS 3 to OLS 4 will have on our users. 
  
 
 # Impact
