@@ -7,12 +7,12 @@ This is already available. Current problems we are aware of are:
 
 # Beta version
 The issues mentioned above we hope to have resolved shortly.
-The current aim is for 27 Jan 2023.
+The current aim is for 3 Feb 2023.
 
 Though we have made every effort to test OLS 4 extensively, we may have areas we have missed. If you notice any issue, please open an issue [here](https://github.com/EBISPOT/ols4/issues) if a relevant issue does not exist already.
 
 # Stable version
-We hope to address issues uncovered by the community by mid Feb 2023.
+We hope to address issues uncovered by the community by end Feb 2023.
 
 # What about OLS 3?
 ## Switch off
