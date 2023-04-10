@@ -17,3 +17,5 @@ OLS4 provides a tool called `rdf2json` to import ontologies from RDF files, whic
     --output <arg>            JSON output filename
 ```
 
+TODO document config and output formats
+
