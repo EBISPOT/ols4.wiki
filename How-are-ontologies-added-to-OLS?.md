@@ -1,0 +1,9 @@
+Ontologies can be added to OLS in 1 of 2 ways.
+
+1. All ontologies registered with the [OBO Foundry](http://www.obofoundry.org/) are automatically added to OLS. Hence, one way to get your ontology onto OLS is to register your ontology with the [OBO Foundry](http://obofoundry.org/docs/NewOntologyRegistrationInstructions.html).
+1. Your ontology can be directly added to OLS. To do this you have to do the following:
+   1. Download and fill out this [spreadsheet](https://github.com/EBISPOT/ols4/blob/dev/New%20OLS%20ontology%20request.xlsx).
+   1. In filling out the spreadsheet the 2 most important fields are:
+      - preferredPrefix: This should be a string of lowercase character at least 5 characters long. This string must be unique on OLS.
+      - ontology_purl: This is the permanent publicly accessible URL from where OLS will load your. This is also the URL that OLS checks on a frequent basis to check for new releases of your ontology.
+   1. Create a [new issue](https://github.com/EBISPOT/ols4/issues/new/choose) asking for your ontology to be added and upload the filled-out spreadsheet.
