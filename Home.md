@@ -4,3 +4,4 @@ Welcome to the OLS4 wiki!
 * For the technical details, see the [Github Readme](https://github.com/EBISPOT/ols4#readme).
 * You can see our roadmap for the roll out for OLS 4 [here](https://github.com/EBISPOT/ols4/wiki/Roadmap).
 * Visit our [FAQ](https://github.com/EBISPOT/ols4/wiki/FAQ) for Frequently Asked Questions. 
+* A list of known OLS custom instances can be found [here](https://github.com/EBISPOT/ontotools-docker/blob/master/docs/custom_ontotools_users.md).
