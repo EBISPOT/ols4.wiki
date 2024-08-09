@@ -53,3 +53,63 @@ dbms.memory.heap.initial_size=8g
 dbms.memory.heap.max_size=8g
 ```
 You can set the heap space as per your system resources. In the example above the heap space is set to `8 GB`.
+
+## Neo4J Invalid Record Exception
+
+### Error description
+
+This error occurs during the import of CSV files into Neo4J. Error looks like below:
+
+```
+Import error: Node[2224677,used=false,created=false,rel=-1,prop=-1,labels=Inline(0x0:[]),light] not in use
+10:09:19 Caused by:Node[2224677,used=false,created=false,rel=-1,prop=-1,labels=Inline(0x0:[]),light] not in use
+10:09:19 org.neo4j.kernel.impl.store.InvalidRecordException: Node[2224677,used=false,created=false,rel=-1,prop=-1,labels=Inline(0x0:[]),light] not in use
+10:09:19 	at org.neo4j.kernel.impl.store.record.RecordLoad.verify(RecordLoad.java:141)
+10:09:19 	at org.neo4j.kernel.impl.store.CommonAbstractStore.verifyAfterReading(CommonAbstractStore.java:1074)
+10:09:19 	at org.neo4j.kernel.impl.store.CommonAbstractStore.readRecordFromPage(CommonAbstractStore.java:897)
+10:09:19 	at org.neo4j.kernel.impl.store.CommonAbstractStore.readIntoRecord(CommonAbstractStore.java:850)
+10:09:19 	at org.neo4j.kernel.impl.store.CommonAbstractStore.getRecordByCursor(CommonAbstractStore.java:830)
+10:09:19 	at org.neo4j.internal.batchimport.NodeSetFirstGroupStep.process(NodeSetFirstGroupStep.java:89)
+10:09:19 	at org.neo4j.internal.batchimport.NodeSetFirstGroupStep.process(NodeSetFirstGroupStep.java:39)
+10:09:19 	at org.neo4j.internal.batchimport.staging.ProcessorStep.lambda$receive$1(ProcessorStep.java:84)
+10:09:19 	at org.neo4j.internal.batchimport.executor.DynamicTaskExecutor$Processor.run(DynamicTaskExecutor.java:220)
+10:09:19 	at java.base/java.lang.Thread.run(Thread.java:829)
+10:09:19 	Suppressed: org.neo4j.internal.batchimport.executor.TaskExecutionPanicException: Executor has been shut down in panic
+10:09:19 		at org.neo4j.internal.batchimport.executor.DynamicTaskExecutor.assertHealthy(DynamicTaskExecutor.java:138)
+10:09:19 		at org.neo4j.internal.batchimport.executor.DynamicTaskExecutor.submit(DynamicTaskExecutor.java:123)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ProcessorStep.receive(ProcessorStep.java:77)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ProducerStep.sendDownstream(ProducerStep.java:74)
+10:09:19 		at org.neo4j.internal.batchimport.staging.PullingProducerStep.process(PullingProducerStep.java:53)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ProducerStep.lambda$receive$0(ProducerStep.java:58)
+10:09:19 		... 1 more
+10:09:19 	Caused by: [CIRCULAR REFERENCE: org.neo4j.kernel.impl.store.InvalidRecordException: Node[2224677,used=false,created=false,rel=-1,prop=-1,labels=Inline(0x0:[]),light] not in use]
+10:09:19 	Suppressed: org.neo4j.internal.batchimport.executor.TaskExecutionPanicException: Executor has been shut down in panic
+10:09:19 		at org.neo4j.internal.batchimport.executor.DynamicTaskExecutor.assertHealthy(DynamicTaskExecutor.java:138)
+10:09:19 		at org.neo4j.internal.batchimport.executor.DynamicTaskExecutor.submit(DynamicTaskExecutor.java:123)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ProcessorStep.receive(ProcessorStep.java:77)
+10:09:19 		at org.neo4j.internal.batchimport.staging.Downstream.send(Downstream.java:57)
+10:09:19 		at org.neo4j.internal.batchimport.staging.SendDownstream.apply(SendDownstream.java:58)
+10:09:19 		at org.neo4j.internal.batchimport.staging.SendDownstream.apply(SendDownstream.java:26)
+10:09:19 		at org.neo4j.util.concurrent.WorkSync.doSynchronizedWork(WorkSync.java:222)
+10:09:19 		at org.neo4j.util.concurrent.WorkSync.tryDoWork(WorkSync.java:153)
+10:09:19 		at org.neo4j.util.concurrent.WorkSync.applyAsync(WorkSync.java:120)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ProcessorStep.sendDownstream(ProcessorStep.java:176)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ProcessorStep$Sender.send(ProcessorStep.java:254)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ReadRecordsStep.process(ReadRecordsStep.java:108)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ReadRecordsStep.process(ReadRecordsStep.java:41)
+10:09:19 		... 3 more
+10:09:19 	Caused by: [CIRCULAR REFERENCE: org.neo4j.kernel.impl.store.InvalidRecordException: Node[2224677,used=false,created=false,rel=-1,prop=-1,labels=Inline(0x0:[]),light] not in use]
+10:09:19 	Suppressed: java.lang.RuntimeException: org.neo4j.internal.batchimport.executor.TaskExecutionPanicException: Executor has been shut down in panic
+10:09:19 		at org.neo4j.internal.batchimport.staging.AbstractStep.issuePanic(AbstractStep.java:148)
+10:09:19 		at org.neo4j.internal.batchimport.staging.AbstractStep.issuePanic(AbstractStep.java:140)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ProcessorStep.sendDownstream(ProcessorStep.java:187)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ProcessorStep$Sender.send(ProcessorStep.java:254)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ReadRecordsStep.process(ReadRecordsStep.java:108)
+10:09:19 		at org.neo4j.internal.batchimport.staging.ReadRecordsStep.process(ReadRecordsStep.java:41)
+10:09:19 		... 3 more
+10:09:19 	Caused by: [CIRCULAR REFERENCE: org.neo4j.internal.batchimport.executor.TaskExecutionPanicException: Executor has been shut down in panic]
+```
+
+#### Fix
+
+Rerun this step in the data release pipeline.
