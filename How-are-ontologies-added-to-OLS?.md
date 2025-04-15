@@ -11,4 +11,5 @@
 
 **Please note the following:**
 1. Only biologic and/or bioinformatics related ontologies may be added to the EBI OLS instance. If your ontology is not biologic and/or bioinformatics related you can still [host](https://github.com/EBISPOT/ols4#deploying-ols4) your own instance of OLS with any ontologies you require. 
-2. Currently OLS only supports ontologies in XML/RDF format.
+2. Ideally your ontology should be sustainable in the long term and kept up to date. Any motivation you can provide wrt the community your ontology will be helpful.
+3. Currently OLS only supports ontologies in XML/RDF format.
