@@ -6,3 +6,5 @@ Welcome to the OLS4 wiki!
 * Visit our [FAQ](https://github.com/EBISPOT/ols4/wiki/FAQ) for Frequently Asked Questions. 
 * A list of known OLS custom instances can be found [here](https://github.com/EBISPOT/ontotools-docker/blob/master/docs/custom_ontotools_users.md).
 * Common OLS errors and their solutions can be found [here](https://github.com/EBISPOT/ols4/wiki/Errors-and-their-possible-solutions)
+* OLS Treeview component update can be found [here](https://github.com/EBISPOT/ols4/wiki/OLS-Treeview-Component-Update)
+
